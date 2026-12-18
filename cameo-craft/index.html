@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Cameo Craft — Free design and cutting software for CAMEO 5 Alpha</title>
   <meta name="description" content="Explore Cameo Craft for the Silhouette CAMEO 5 Alpha. Design stickers, import SVG paths and preview cuts offline on Linux, macOS and Windows.">
-  <meta name="theme-color" content="#f6f7f7" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#141618" media="(prefers-color-scheme: dark)">
-  <meta property="og:title" content="Cameo Craft — Design freely. Cut precisely.">
+  <meta name="theme-color" content="#c5e8ff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#192440" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Cameo Craft — From sketch to sticker">
   <meta property="og:description" content="Take a tour of Cameo Craft, compare it with Silhouette Studio and download the monarch project and a free sticker sheet.">
-  <meta property="og:image" content="https://heydemoura.github.io/cameo-craft/assets/monarch-app.png">
+  <meta property="og:image" content="https://heydemoura.github.io/cameo-craft/assets/design.png">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://heydemoura.github.io/cameo-craft/">
   <link rel="icon" type="image/png" href="assets/crab.png">
-  <link rel="preload" as="font" type="font/woff2" href="assets/manrope-latin.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="assets/dm-sans-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script src="gallery.js" defer></script>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fredoka-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/figtree-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=sticker">
+  <script src="gallery.js?v=sticker" defer></script>
   <script src="plotter.js" defer></script>
 </head>
 <body id="top">
@@ -31,34 +31,115 @@
     <symbol id="play" viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z" fill="currentColor"/></symbol>
     <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.8"/></symbol>
     <symbol id="replay" viewBox="0 0 24 24"><path d="M4 9a8.5 8.5 0 1 1 .5 7M4 4v5h5"/></symbol>
-    <symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v3M8 21h8"/></symbol>
     <symbol id="nodes" viewBox="0 0 24 24"><rect x="2" y="15" width="6" height="6" rx=".5"/><rect x="16" y="3" width="6" height="6" rx=".5"/><path d="M5 15C5 7 9 6 16 6M2 6h14M5 6V3"/></symbol>
     <symbol id="target" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/><circle cx="12" cy="12" r="4.5"/></symbol>
     <symbol id="curve" viewBox="0 0 24 24"><path d="M6 15 11.5 3h1L18 15M8 11h8M2 21q10-6 20 0"/></symbol>
     <symbol id="colours" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5.7"/><circle cx="7.7" cy="15.5" r="5.7"/><circle cx="16.3" cy="15.5" r="5.7"/></symbol>
+    <defs>
+    <filter id="bleed" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4.8"/><feComponentTransfer result="matte"><feFuncA type="linear" slope="40" intercept="-1.1"/></feComponentTransfer>
+      <feFlood flood-color="#fffefa"/><feComposite operator="in" in2="matte" /><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    </defs>
+
+    <symbol id="design" viewBox="0 0 24 24"><path d="M4 21l1-5L17 4a3 3 0 0 1 4 4L9 20zM14 7l4 4M5 16l4 4"/></symbol>
+    <symbol id="scissors" viewBox="0 0 24 24"><circle cx="5.5" cy="5.5" r="3.5"/><circle cx="5.5" cy="18.5" r="3.5"/><path d="M8 8l13 13M8 16 21 3"/></symbol>
   </svg>
   <header>
-    <div class="wrap bar">
-      <a href="#top" class="brand"><img src="assets/crab.png" alt="" width="46" height="46">Cameo Craft</a>
-      <nav aria-label="Main">
-        <a href="#tour">App tour</a>
-        <a href="#compare">Compare</a>
-        <a href="#faq">FAQ</a>
-      </nav>
-      <a class="button dark" href="#stickers"><svg class="icon " aria-hidden="true"><use href="#down"/></svg>Free samples</a>
-    </div>
+    <a class="logo" href="#top"><img alt="" src="assets/crab.png" width="50" height="50">Cameo Craft</a>
+    <nav aria-label="Main"><a href="#preview">Preview</a><a href="#compare">Compare</a><a href="#faq">FAQ</a></nav>
+    <a class="samples" href="#stickers"><svg class="icon" aria-hidden="true"><use href="#down"/></svg>Free samples</a>
   </header>
   <main id="main">
-    <section class="lead" aria-labelledby="headline">
-      <div class="wrap hero">
-        <div class="intro">
-          <h1 id="headline">Design freely.<br><em>Cut precisely.</em></h1>
-          <p>Cameo Craft is free desktop software for the <strong>Silhouette CAMEO 5 Alpha</strong>. Import SVGs, trace artwork and preview every cut without a paid upgrade.</p>
-          <div class="actions">
-            <a class="button primary" href="#tour">Explore the app <svg class="icon rotate" aria-hidden="true"><use href="#right"/></svg></a>
-            <button class="button simulate" type="button" aria-controls="plotter" hidden><svg class="icon " aria-hidden="true"><use href="#play"/></svg><span>Simulate a cut</span></button>
-          </div>
-          <div class="platforms"><svg class="icon " aria-hidden="true"><use href="#monitor"/></svg>Linux, macOS and Windows</div>
+    <div class="backing">
+      <section class="sheet" aria-labelledby="headline" id="preview">
+        <h1 id="headline">From sketch to <em>sticker</em></h1>
+        <p>Cameo Craft is free desktop software for the Silhouette CAMEO&nbsp;5&nbsp;Alpha. Lay out your stickers and preview every cut.</p>
+        <div class="view" hidden role="group" aria-label="Choose a screenshot">
+          <button type="button" aria-controls="project" aria-pressed="true" data-preview="design"><svg class="icon" aria-hidden="true"><use href="#design"/></svg>Design</button>
+          <button type="button" aria-controls="project" aria-pressed="false" data-preview="trace"><svg class="icon" aria-hidden="true"><use href="#scissors"/></svg>Cut preview</button>
+        </div>
+        <a class="screen" aria-haspopup="dialog" data-tour aria-label="Enlarge the Sunny Days design" href="assets/design.png"><img id="project" fetchpriority="high" width="1440" height="956" src="assets/design.png" alt="Six stickers on a Sunny Days sheet in Cameo Craft"></a>
+        <div class="stickers" inert>
+          <svg class="path" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 418 C85 419 166 303 98 309 S145 458 206 658M1460 300C1378 297 1221 396 1304 436C1356 462 1369 367 1230 510"/></svg>
+          <button type="button" class="piece daisy" aria-label="View the daisy in Design" aria-haspopup="dialog" data-preview="design"><img alt="" src="assets/sticker-daisy.svg" width="200" height="200"></button>
+          <button type="button" class="piece cherries" aria-label="View the cherries in Cut Preview" aria-haspopup="dialog" data-preview="trace"><img alt="" src="assets/sticker-cherries.svg" width="200" height="200"></button>
+          <button type="button" class="piece butterfly" aria-label="View the butterfly in Design" aria-haspopup="dialog" data-preview="design"><img alt="" src="assets/sticker-butterfly.svg" width="200" height="200"></button>
+          <button type="button" class="piece rainbow" aria-label="View the rainbow in Cut Preview" aria-haspopup="dialog" data-preview="trace"><img alt="" src="assets/sticker-rainbow.svg" width="200" height="200"></button>
+        </div>
+        <noscript><a href="assets/trace.png">See the six cut lines</a></noscript>
+      </section>
+    </div>
+
+    <section class="guide" id="compare">
+      <h2>Bring your own SVGs</h2>
+      <p>Import cut paths and make PDF print sheets without a paid upgrade.</p>
+      <div class="comparison">
+        <table aria-label="Cameo Craft and Silhouette Studio desktop features">
+          <thead><tr><th scope="col">Feature</th><th scope="col">Cameo Craft</th><th scope="col">Silhouette Studio</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Import SVG paths</th><td><span class="edition" aria-hidden="true">Cameo Craft</span><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Included</td><td><span class="edition" aria-hidden="true">Silhouette Studio</span>Designer Edition or higher</td></tr>
+            <tr><th scope="row">Place PDF pages as images</th><td><span class="edition" aria-hidden="true">Cameo Craft</span><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Included</td><td><span class="edition" aria-hidden="true">Silhouette Studio</span>Designer Edition or higher</td></tr>
+            <tr><th scope="row">Built-in PDF export</th><td><span class="edition" aria-hidden="true">Cameo Craft</span><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Print sheets</td><td><span class="edition" aria-hidden="true">Silhouette Studio</span>Business Edition</td></tr>
+            <tr><th scope="row">Desktop support</th><td><span class="edition" aria-hidden="true">Cameo Craft</span>Linux, macOS, Windows</td><td><span class="edition" aria-hidden="true">Silhouette Studio</span>macOS, Windows</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Silhouette Studio Basic is free. Opening SVG or PDF files requires a paid edition.</p>
+        <div class="sources"><span>Silhouette’s guides</span>
+          <a href="https://silhouetteamerica.freshdesk.com/support/solutions/articles/35000282776-file-types-and-features">File types by edition</a>
+          <a href="https://silhouetteamerica.freshdesk.com/support/solutions/articles/35000273905-software-overview">System requirements</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery" aria-labelledby="tour-heading" id="tour" aria-roledescription="carousel">
+      <div class="wrap gallery-layout">
+        <h2 id="tour-heading">Inside Cameo Craft</h2>
+        <div class="stage">
+          <a id="enlarge" href="assets/monarch-app.png" aria-label="Enlarge screenshot" aria-haspopup="dialog" data-tour>
+            <img id="shot" loading="lazy" src="assets/monarch-app.png" width="1440" height="956" alt="Cameo Craft shows a monarch butterfly with four registration marks, a red contour and 3 mm cut padding.">
+            <span class="magnifier"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+          </a>
+            <div class="controls" hidden>
+              <button type="button" data-dir="-1" aria-label="Previous screenshot"><svg class="icon left" aria-hidden="true"><use href="#right"/></svg></button>
+              <span id="slide-label" aria-live="polite" aria-atomic="true">Trace artwork</span>
+              <button type="button" data-dir="1" aria-label="Next screenshot"><svg class="icon" aria-hidden="true"><use href="#right"/></svg></button>
+            </div>
+            <p class="tour-caption"></p>
+            <noscript><p><a href="assets/design.png">Sticker layout</a> · <a href="assets/trace.png">Trace a sheet</a> · <a href="assets/lettering.png">Curve text</a> · <a href="assets/colour.png">Cut by colour</a></p></noscript>
+
+        </div>
+        <div class="selectors" hidden>
+          <button class="tool" type="button" aria-pressed="true" data-slide="0" aria-controls="shot">
+            <svg class="icon" aria-hidden="true"><use href="#nodes"/></svg><span class="tool-title">Trace artwork</span><svg class="icon indicator" aria-hidden="true"><use href="#right"/></svg>
+            <span class="tool-text">Trace the edge of an image. The red line leaves a 3 mm border around the butterfly.</span>
+          </button>
+          <button class="tool" type="button" aria-pressed="false" data-slide="1" aria-controls="shot">
+            <svg class="icon" aria-hidden="true"><use href="#layers"/></svg><span class="tool-title">Arrange stickers</span><svg class="icon indicator" aria-hidden="true"><use href="#right"/></svg>
+            <span class="tool-text">Drag the daisy into place or resize it without moving the other five stickers.</span>
+          </button>
+          <button class="tool" type="button" aria-pressed="false" data-slide="2" aria-controls="shot">
+            <svg class="icon" aria-hidden="true"><use href="#target"/></svg><span class="tool-title">Preview cut paths</span><svg class="icon indicator" aria-hidden="true"><use href="#right"/></svg>
+            <span class="tool-text">Check the six outlines on the mat before sending the job to your cutter.</span>
+          </button>
+          <button class="tool" type="button" aria-pressed="false" data-slide="3" aria-controls="shot">
+            <svg class="icon" aria-hidden="true"><use href="#curve"/></svg><span class="tool-title">Curve text</span><svg class="icon indicator" aria-hidden="true"><use href="#right"/></svg>
+            <span class="tool-text">Bend text around a design and keep the words, typeface and letter spacing editable.</span>
+          </button>
+          <button class="tool" type="button" aria-pressed="false" data-slide="4" aria-controls="shot">
+            <svg class="icon" aria-hidden="true"><use href="#colours"/></svg><span class="tool-title">Cut by colour</span><svg class="icon indicator" aria-hidden="true"><use href="#right"/></svg>
+            <span class="tool-text">Cut one vinyl colour at a time. Only the four teal flowers have red cut lines on this pass.</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo" aria-labelledby="demo-title">
+      <div class="wrap demo-layout">
+        <div class="demo-copy">
+          <h2 id="demo-title">Follow the cut line</h2>
+          <p>See how the blade and mat move together. The simulation uses Cameo Craft’s cut path to leave a 3 mm border around the butterfly.</p>
+          <button class="simulate" type="button" aria-controls="plotter" hidden><svg class="icon" aria-hidden="true"><use href="#play"/></svg><span>Simulate a cut</span></button>
         </div>
         <div class="machine">
 
@@ -284,94 +365,34 @@
           <div class="readout"><span role="status"></span><span id="amount" aria-hidden="true"></span></div>
         </div>
       </div>
-      <svg class="scale" aria-hidden="true" width="100%" height="21" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="rule" width="100" height="21" patternUnits="userSpaceOnUse"><path d="M.5 1V21M50.5 8V21M10.5 14V21M20.5 14V21M30.5 14V21M40.5 14V21M60.5 14V21M70.5 14V21M80.5 14V21M90.5 14V21" stroke="currentColor"/></pattern></defs><rect width="100%" height="21" fill="url(#rule)"/></svg>
     </section>
-
-    <section class="wrap gallery" aria-labelledby="tour-heading" id="tour" aria-roledescription="carousel">
-      <h2 id="tour-heading">Inside Cameo Craft</h2>
-      <div class="stage">
-        <a id="enlarge" href="assets/monarch-app.png" aria-label="Enlarge screenshot" data-tour>
-          <img id="shot" src="assets/monarch-app.png" width="1440" height="956" alt="Cameo Craft shows a monarch butterfly with four registration marks, a red contour and 3 mm cut padding.">
-          <span class="magnifier"><svg class="icon " aria-hidden="true"><use href="#expand"/></svg></span>
-        </a>
-          <div class="controls" hidden>
-            <button type="button" data-dir="-1" aria-label="Previous screenshot"><svg class="icon left" aria-hidden="true"><use href="#right"/></svg></button>
-            <span id="slide-label" aria-live="polite" aria-atomic="true">Trace artwork</span>
-            <button type="button" data-dir="1" aria-label="Next screenshot"><svg class="icon" aria-hidden="true"><use href="#right"/></svg></button>
-          </div>
-          <p class="tour-caption"></p>
-          <noscript><p><a href="assets/design.png">Sticker layout</a> · <a href="assets/trace.png">Trace a sheet</a> · <a href="assets/lettering.png">Curve text</a> · <a href="assets/colour.png">Cut by colour</a></p></noscript>
-
-      </div>
-      <div class="selectors" hidden>
-        <button class="tool" type="button" aria-pressed="true" data-slide="0" aria-controls="shot">
-          <svg class="icon " aria-hidden="true"><use href="#nodes"/></svg><span class="tool-title">Trace artwork</span><svg class="icon indicator" aria-hidden="true"><use href="#right"/></svg>
-          <span class="tool-text">Trace the outer edge of an image. The red line shows where the blade will cut, leaving a 3 mm border around the butterfly.</span>
-        </button>
-        <button class="tool" type="button" aria-pressed="false" data-slide="1" aria-controls="shot">
-          <svg class="icon " aria-hidden="true"><use href="#layers"/></svg><span class="tool-title">Arrange stickers</span><svg class="icon indicator" aria-hidden="true"><use href="#right"/></svg>
-          <span class="tool-text">Position each sticker on the sheet. Move or resize individual designs before printing.</span>
-        </button>
-        <button class="tool" type="button" aria-pressed="false" data-slide="2" aria-controls="shot">
-          <svg class="icon " aria-hidden="true"><use href="#target"/></svg><span class="tool-title">Preview cut paths</span><svg class="icon indicator" aria-hidden="true"><use href="#right"/></svg>
-          <span class="tool-text">See the paths on the mat before you send the job. Here the blade will follow six separate outlines.</span>
-        </button>
-        <button class="tool" type="button" aria-pressed="false" data-slide="3" aria-controls="shot">
-          <svg class="icon " aria-hidden="true"><use href="#curve"/></svg><span class="tool-title">Curve text</span><svg class="icon indicator" aria-hidden="true"><use href="#right"/></svg>
-          <span class="tool-text">Bend text around a design and keep the words, typeface and letter spacing editable.</span>
-        </button>
-        <button class="tool" type="button" aria-pressed="false" data-slide="4" aria-controls="shot">
-          <svg class="icon " aria-hidden="true"><use href="#colours"/></svg><span class="tool-title">Cut by colour</span><svg class="icon indicator" aria-hidden="true"><use href="#right"/></svg>
-          <span class="tool-text">Cut one vinyl colour at a time. Only the four teal flowers have red cut lines on this pass.</span>
-        </button>
-      </div>
-    </section>
-    <section id="compare"><div class="wrap split">
-      <div class="copy">
-        <h2>Skip the paid upgrades.</h2>
-        <p>Import SVG paths and PDF pages for free in Cameo Craft. Silhouette Studio Basic is free, but opening those files requires a paid edition.</p>
-      </div>
-      <div class="comparison">
-        <table aria-label="Cameo Craft and Silhouette Studio desktop features">
-          <thead><tr><th scope="col">Feature</th><th scope="col">Cameo Craft</th><th scope="col">Silhouette Studio</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Import SVG paths</th><td><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Included</td><td>Designer Edition or higher</td></tr>
-            <tr><th scope="row">Place PDF pages as images</th><td><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Included</td><td>Designer Edition or higher</td></tr>
-            <tr><th scope="row">Built-in PDF export</th><td><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Print sheets</td><td>Business Edition</td></tr>
-            <tr><th scope="row">Desktop support</th><td>Linux, macOS, Windows</td><td>macOS, Windows</td></tr>
-          </tbody>
-        </table>
-        <div class="sources"><span>Silhouette’s guides</span>
-          <a href="https://silhouetteamerica.freshdesk.com/support/solutions/articles/35000282776-file-types-and-features">File types by edition</a>
-          <a href="https://silhouetteamerica.freshdesk.com/support/solutions/articles/35000273905-software-overview">System requirements</a>
-        </div>
-      </div>
-    </div></section>
 
     <section id="stickers">
       <div class="wrap sample">
         <div class="sample-copy">
           <h2>Free sample files</h2>
-          <p>Explore the butterfly project from the demo or print a sheet of six stickers.</p>
+          <span class="decal sun" aria-hidden="true"><img loading="lazy" alt="" src="assets/sticker-sunshine.svg" width="200" height="200"></span>
+          <p>Cameo Craft is still in development. You can print the Sunny Days sheet or open the monarch SVG in your own software today.</p>
         </div>
-        <a class="download" aria-label="Download the Monarch project as a ZIP file" href="assets/monarch.zip" download="Monarch.zip">
-          <span class="print-sheet monarch"><img src="assets/monarch.svg" width="440" height="310" loading="lazy" alt=""></span>
-          <span class="file-title">Monarch project</span>
-          <span class="file-meta">ZIP · PNG, SVG and .cameo</span><svg class="icon " aria-hidden="true"><use href="#down"/></svg>
-        </a>
         <a class="download" aria-label="Download Sunny Days stickers as a PNG" href="assets/sunny-days.png" download="Sunny Days.png">
           <span class="print-sheet"><img src="assets/sticker-preview.png" width="660" height="467" loading="lazy" alt=""></span>
           <span class="file-title">Sunny Days stickers</span>
-          <span class="file-meta">PNG · A4 landscape</span><svg class="icon " aria-hidden="true"><use href="#down"/></svg>
+          <span class="file-meta">Download PNG · A4 landscape</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg>
+        </a>
+        <a class="download" aria-label="Download the Monarch project as a ZIP file" href="assets/monarch.zip" download="Monarch.zip">
+          <span class="print-sheet monarch"><img src="assets/monarch.svg" width="440" height="310" loading="lazy" alt=""></span>
+          <span class="file-title">Monarch project</span>
+          <span class="file-meta">Download ZIP · PNG, SVG and .cameo</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg>
         </a>
       </div>
     </section>
     <section class="wrap split" id="faq">
-      <h2>Common questions</h2>
+      <div class="faq-title"><h2>Common questions</h2>
+      <span class="decal mushroom" aria-hidden="true"><img loading="lazy" alt="" src="assets/sticker-mushroom.svg" width="200" height="200"></span></div>
       <div class="questions">
         <details>
           <summary>Can I download Cameo Craft yet?<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
-          <p>Cameo Craft is in development. There’s no public app download yet. You can use the PNG and SVG samples in your current software. The .cameo project is for Cameo Craft, which is licensed under the GNU GPL, version 3 or later.</p>
+          <p>Cameo Craft is still in development. There’s no public app download yet. You can use the PNG and SVG samples in your current software. The .cameo project is for Cameo Craft, which is licensed under the GNU GPL, version 3 or later.</p>
         </details>
         <details>
           <summary>Which cutters does it support?<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
@@ -394,9 +415,9 @@
   </main>
   <footer>
     <div class="wrap bottom">
-      <a class="brand" href="#top"><img src="assets/crab.png" alt="" width="36" height="36">Cameo Craft</a>
+      <a class="logo" href="#top"><img src="assets/crab.png" alt="" width="36" height="36">Cameo Craft</a>
       <p>Made by Heyde Moura. Independent of Silhouette America.</p>
-      <a class="link" href="#top">Back to top<svg class="icon up" aria-hidden="true"><use href="#right"/></svg></a>
+      <a class="link" href="#preview">Back to preview<svg class="icon up" aria-hidden="true"><use href="#right"/></svg></a>
     </div>
   </footer>
 
@@ -404,10 +425,10 @@
     <div class="viewer-inner">
       <div class="toolbar">
         <span id="index"></span>
-        <a class="full" href="assets/design.png" target="_blank" rel="noopener">Full size<svg class="icon" aria-hidden="true"><use href="#expand"/></svg></a>
+        <a class="full" href="assets/monarch-app.png" target="_blank" rel="noopener">Full size<svg class="icon" aria-hidden="true"><use href="#expand"/></svg></a>
         <button class="close" aria-label="Close app tour" autofocus><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
       </div>
-      <img width="1440" height="956" id="large" src="assets/monarch-app.png" alt="Monarch outline in Cameo Craft">
+      <img width="1440" height="956" id="large" loading="lazy" src="assets/monarch-app.png" alt="Monarch outline in Cameo Craft">
       <div class="controls">
         <button data-dir="-1" aria-label="Previous screenshot"><svg class="icon left" aria-hidden="true"><use href="#right"/></svg></button>
         <div aria-live="polite" aria-atomic="true"><strong id="title"></strong><p id="desc"></p></div>

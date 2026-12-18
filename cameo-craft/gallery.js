@@ -39,6 +39,48 @@
     find('#title').textContent = label;
     find('#desc').textContent = text;
   }
+
+  const preview = find('#preview');
+  const project = find('#project');
+  const screen = find('.screen');
+  const choices = [...preview.querySelectorAll('.view button')];
+  // The two Sunny Days captures also occupy positions 1 and 2 in the full tour.
+  const views = { design: 1, trace: 2 };
+  let current = 'design';
+  function setPreview(mode) {
+    current = mode;
+    const { image, alt } = slides[views[mode]];
+    preview.dataset.mode = mode;
+    project.src = image;
+    project.alt = alt;
+    screen.href = image;
+    screen.setAttribute('aria-label', mode === 'design' ?
+      'Enlarge the Sunny Days design' : 'Enlarge the six Sunny Days cut paths');
+    for (const choice of choices) {
+      choice.setAttribute('aria-pressed', String(choice.dataset.preview === mode));
+    }
+  }
+  function expandPreview() {
+    show(views[current]);
+    viewer.showModal();
+  }
+  for (const button of preview.querySelectorAll('[data-preview]')) {
+    button.addEventListener('click', () => {
+      setPreview(button.dataset.preview);
+      if (button.matches('.piece') && viewer.showModal) expandPreview();
+    });
+  }
+  find('.view').addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    setPreview(current === 'design' ? 'trace' : 'design');
+    choices.find(choice => choice.dataset.preview === current).focus();
+  });
+  find('.view').hidden = false;
+  find('.stickers').removeAttribute('inert');
+  setPreview('design');
+
   for (const button of document.querySelectorAll('[data-dir]')) {
     button.addEventListener('click', () => show(active + Number(button.dataset.dir)));
   }
@@ -52,7 +94,7 @@
       }
     });
   }
-  for (const el of [shot, find('#large')]) {
+  for (const el of [project, shot, find('#large')]) {
     let start;
     el.addEventListener('touchstart', e => {
       start = e.touches.length === 1 ? e.touches[0] : null;
@@ -63,7 +105,8 @@
       const dy = e.changedTouches[0].clientY - start.clientY;
       if (Math.abs(dx) > 44 && Math.abs(dx) > 1.75 * Math.abs(dy)) {
         if (e.cancelable) e.preventDefault();
-        show(active + (dx < 0 ? 1 : -1));
+        if (el === project) setPreview(current === 'design' ? 'trace' : 'design');
+        else show(active + (dx < 0 ? 1 : -1));
       }
       start = null;
     }, { passive: false });
@@ -72,7 +115,8 @@
     link.addEventListener('click', event => {
       if (!viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
-      viewer.showModal();
+      if (link === screen) expandPreview();
+      else viewer.showModal();
     });
   }
   viewer.addEventListener('click', event => {
