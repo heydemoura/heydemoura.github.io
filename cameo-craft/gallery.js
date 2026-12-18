@@ -2,30 +2,27 @@
   const find = selector => document.querySelector(selector);
   const shot = find('#shot');
   const viewer = find('#viewer');
-  const slides = [
-    {
-      image: shot.getAttribute('src'), label: 'Sticker layout', alt: shot.alt,
-      text: 'Place each picture on the page. Select a sticker to move or resize it before printing.'
-    },
-    {
-      image: 'assets/trace.png', label: 'Cut preview',
-      alt: 'Six red cut paths surround the stickers on the cutting mat. Cut padding is set to 3 mm.',
-      text: 'Trace the outside of each sticker. Here, a 3 mm border leaves a little white space around the artwork.'
-    },
-    {
-      image: 'assets/lettering.png', label: 'Curved text',
-      alt: 'The words Lunar Club follow a 120-degree arc above a crescent moon and stars.',
-      text: 'Curve text around a design and keep the words, typeface and letter spacing editable.'
-    },
-    {
-      image: 'assets/colour.png', label: 'Cut by colour',
-      alt: 'Red outlines mark just the four teal flowers on a sheet of sixteen vinyl shapes.',
-      text: 'Cut one vinyl colour at a time. The red paths show which flowers the blade will cut on this pass.'
-    }
+  const buttons = Array.from(document.querySelectorAll('.tool'));
+  const screens = [
+    [shot.getAttribute('src'), shot.alt],
+    ['assets/design.png', 'Six colourful stickers in the design workspace with a smiling daisy selected.'],
+    ['assets/trace.png', 'Six red cut paths surround the stickers on the cutting mat. Cut padding is set to 3 mm.'],
+    ['assets/lettering.png', 'The words Lunar Club follow a 120-degree arc above a crescent moon and stars.'],
+    ['assets/colour.png', 'Red outlines mark just the four teal flowers on a sheet of sixteen vinyl shapes.']
   ];
+  const slides = buttons.map((button, index) => ({
+    image: screens[index][0], alt: screens[index][1],
+    label: button.querySelector('.tool-title').textContent,
+    text: button.querySelector('.tool-text').textContent
+  }));
+  for (const [i, button] of buttons.entries()) {
+    button.addEventListener('click', () => show(i));
+    button.setAttribute('aria-label', slides[i].label);
+  }
   let active = 0;
   function show(index) {
     active = (index + slides.length) % slides.length;
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === active)));
     const { image, label, alt, text } = slides[active];
     const position = (active + 1) + ' / ' + slides.length;
     for (const img of [shot, find('#large')]) {
@@ -37,6 +34,7 @@
     const counter = document.createElement('span');
     counter.textContent = position;
     find('#slide-label').replaceChildren(counter, label);
+    find('.tour-caption').textContent = text;
     find('#index').textContent = position;
     find('#title').textContent = label;
     find('#desc').textContent = text;
@@ -50,6 +48,7 @@
       if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
         event.preventDefault();
         show(active + (event.key === 'ArrowRight' ? 1 : -1));
+        if (event.target.closest('.tool')) buttons[active].focus({ preventScroll: true });
       }
     });
   }
@@ -80,6 +79,7 @@
     if (event.target === viewer) viewer.close();
   });
   find('.close').addEventListener('click', () => viewer.close());
+  find('.selectors').hidden = false;
   show(0);
   find('#tour .controls').hidden = false;
 })();
